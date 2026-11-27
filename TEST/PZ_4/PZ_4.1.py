@@ -1,23 +1,17 @@
 #Дано целое число N (> 0). Найти сумму N2 + (N + 1)2 + (N + 2)2 + ... + (2N)2
 
-n = input("Введите целое число больше нуля: ")
-
-while type(n) != int:
+while True:
     try:
-        n = int(n)
-        if n <= 0:
-            print("Число должно быть больше нуля!")
-            n = input("Введите целое число больше нуля: ")
+        n = int(input("Введите N > 0: "))
+        if n > 0:
+            break
+        print("N должно быть больше 0 :)")
     except ValueError:
-        print("Неправильно ввели! Число должно быть целым")
-        n = input("Введите целое число больше нуля: ")
+        print("Неправильно ввели! Введите целое число :)")
 
-summa = 0
-current = n
-limit = 2 * n
-
-while current <= limit:
-    summa += current ** 2
-    current += 1
-
-print("Сумма равна:", summa)
+a = 0
+total_sum = 0
+while a <= n:
+    total_sum += (n + a) ** 2
+    a += 1
+print("Сумма квадратов:", total_sum)
