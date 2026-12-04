@@ -7,10 +7,10 @@ def main():
     try:
         n = int(input("Введите N: "))
         if n <= 0:
-            print("N должно быть больше 0.")
+            print("N должно быть больше 0")
             return
     except ValueError:
-        print("Введите целое число.")
+        print("Введите целое число")
         return
 
     arr = []
