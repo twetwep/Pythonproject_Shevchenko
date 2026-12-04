@@ -13,10 +13,10 @@ def main():
     try:
         n = int(input("Введите количество точек N (> 2): "))
         if n <= 2:
-            print("N должно быть больше 2.")
+            print("N должно быть больше 2")
             return
     except ValueError:
-        print("Введите целое число.")
+        print("Введите целое число")
         return
 
     xs = [round(random.uniform(-10, 10), 2) for _ in range(n)]
