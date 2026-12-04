@@ -11,7 +11,7 @@ while True:
             break
         print("P должно быть в диапазоне от 0 до 25")
     except ValueError:
-        print("Неправильно ввели! Введите число")
+        print("Неправильно ввели! Введите число: ")
 
 deposit = 1000.0
 months = 0
