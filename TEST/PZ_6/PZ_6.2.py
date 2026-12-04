@@ -9,10 +9,10 @@ def main():
     try:
         n = int(input("Введите N (< 15): "))
         if not (0 < n < 15):
-            print("N должно быть от 1 до 14.")
+            print("N должно быть от 1 до 14")
             return
     except ValueError:
-        print("Введите целое число.")
+        print("Введите целое число")
         return
 
     a = []
