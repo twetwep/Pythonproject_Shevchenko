@@ -10,20 +10,24 @@
 import random
 
 def main():
-    try:
-        n = int(input("Введите количество точек N (> 2): "))
-        if n <= 2:
-            print("N должно быть больше 2")
-            return
-    except ValueError:
-        print("Введите целое число")
-        return
+    while True:
+        try:
+            n = int(input("Введите количество точек N (> 2): "))
+            if n <= 2:
+                print("Количество точек должно быть больше 2.")
+                continue
+            break
+        except ValueError:
+            print("Ошибка ввода: введите целое число.")
 
-    xs = [round(random.uniform(-10, 10), 2) for _ in range(n)]
-    ys = [round(random.uniform(-10, 10), 2) for _ in range(n)]
+    xs = []
+    ys = []
+    for _ in range(n):
+        xs.append(round(random.uniform(-10, 10), 2))
+        ys.append(round(random.uniform(-10, 10), 2))
 
-    print("Абсциссы A:", xs)
-    print("Ординаты A:", ys)
+    print("Абсциссы множества A:", xs)
+    print("Ординаты множества A:", ys)
 
     min_per = None
     best_pts = None
@@ -37,10 +41,14 @@ def main():
                 per = ab + bc + ca
                 if min_per is None or per < min_per:
                     min_per = per
-                    best_pts = ((xs[i], ys[i]), (xs[j], ys[j]), (xs[k], ys[k]))
+                    best_pts = (
+                        (xs[i], ys[i]),
+                        (xs[j], ys[j]),
+                        (xs[k], ys[k]),
+                    )
 
-    print("Наименьший периметр:", round(min_per, 4), "вершины:", best_pts)
-
+    print("Наименьший периметр треугольника:", round(min_per, 4))
+    print("Вершины треугольника:", best_pts)
 
 if __name__ == "__main__":
     main()

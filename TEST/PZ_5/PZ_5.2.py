@@ -14,13 +14,17 @@ def add_left_digit(d,k):
 
 while True:
     try:
-        k_num = int(input())
-        d1 = int(input())
-        d2 = int(input())
+        k_num = int(input("Введите число K > 0: "))
+        d1 = int(input("Введите первую цифру d1 (1-9): "))
+        d2 = int(input("Введите первую цифру d2 (1-9): "))
         if k_num > 0 and 1 <= d1 <= 9 and 1 <= d2 <= 9:
             break
-        print("Ошибка K должно быть >0, а d1 и d2 от 1 до 9:")
+        print("Ошибка K должно быть > 0, а d1 и d2 от 1 до 9:")
     except ValueError:
         print("Неправильно ввели! Введите целые числа:")
 
 k_num = add_left_digit(d1, k_num)
+print("После добавления d1: ", k_num)
+
+k_num = add_left_digit(d2, k_num)
+print("После добавления d2: ", k_num)

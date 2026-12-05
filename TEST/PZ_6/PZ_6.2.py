@@ -6,23 +6,26 @@
 import random
 
 def main():
-    try:
-        n = int(input("Введите N (< 15): "))
-        if not (0 < n < 15):
-            print("N должно быть от 1 до 14")
-            return
-    except ValueError:
-        print("Введите целое число")
-        return
+    while True:
+        try:
+            n = int(input("Введите размер списка N (< 15): "))
+            if n <= 0 or n >= 15:
+                print("N должно быть больше 0 и меньше 15.")
+                continue
+            break
+        except ValueError:
+            print("Ошибка ввода: введите целое число.")
 
     a = []
     for _ in range(n):
         a.append(random.randint(-50, 50))
-    print("Список A:", a)
+    print("Исходный список A:", a)
 
     b = a[2::3]
-    print("Размер B:", len(b), "Содержимое B:", b)
+    print("Размер списка B:", len(b))
+    print("Содержимое списка B:", b)
 
 
 if __name__ == "__main__":
     main()
+

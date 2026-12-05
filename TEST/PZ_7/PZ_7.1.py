@@ -3,12 +3,18 @@
 
 def main():
     s = input("Введите исходную строку S: ")
-    c = input("Введите символ C: ")
-    s0 = input("Введите строку для вставки S0: ")
 
-    if len(c) != 1:
-        print("Ошибка ввода: C должен быть одним символом")
-        return
+    while True:
+        try:
+            c = input("Введите один символ C: ")
+            if len(c) != 1:
+                print("Нужно ввести ровно один символ.")
+                continue
+            break
+        except Exception:
+            print("Ошибка при вводе символа C.")
+
+    s0 = input("Введите строку для вставки S0: ")
 
     print("Исходная строка:", s)
 
@@ -20,7 +26,6 @@ def main():
             result += ch
 
     print("Результирующая строка:", result)
-
 
 if __name__ == "__main__":
     main()

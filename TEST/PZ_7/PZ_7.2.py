@@ -3,11 +3,15 @@
 # строка содержит только один пробел, то вывести пустую строку.
 
 def main():
-    text = input("Введите строку с пробелами: ")
-
-    if " " not in text:
-        print("Ошибка ввода: строка должна содержать хотя бы один пробел")
-        return
+    while True:
+        try:
+            text = input("Введите строку (хотя бы с одним пробелом): ")
+            if " " not in text:
+                print("Строка должна содержать хотя бы один пробел.")
+                continue
+            break
+        except Exception:
+            print("Ошибка при вводе строки.")
 
     print("Исходная строка:", repr(text))
 
@@ -20,7 +24,6 @@ def main():
         result = text[first_space + 1:last_space]
 
     print("Результирующая строка:", repr(result))
-
 
 if __name__ == "__main__":
     main()
